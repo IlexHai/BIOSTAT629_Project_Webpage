@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- CHANGE: Update this to your project title -->
+  <title>My Project</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════
+       NAVIGATION BAR
+       CHANGE: Update the links if you add/remove sections
+  ════════════════════════════════════════════════ -->
+  <nav>
+    <a class="nav-brand" href="#">My Project</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#methods">Methods</a></li>
+      <li><a href="#results">Results</a></li>
+    </ul>
+  </nav>
+
+
+  <!-- ═══════════════════════════════════════════════
+       HERO — the big banner at the top
+       CHANGE: Everything in this section
+  ════════════════════════════════════════════════ -->
+  <div class="hero">
+
+    <!-- Small label above the title -->
+    <span class="tag"> MSK-CHORD · 2026</span>
+
+    <!-- Your project title -->
+    <h1>Evaluating the Incremental Prognostic Value of Copy Number Alterations Using Time-Dependent Cox Models in a Pan-Cancer Cohort</h1>
+
+    <!-- One or two sentences. What data, what question, what did you find? -->
+    <p class="subtitle">
+      We analyzed overall survival across multiple cancer types in the MSK-CHORD cohort using time-dependent Cox models, and found that CNA provides limited incremental prognostic value beyond clinical variables, treatment, and tumor burden..
+    </p>
+
+    <!-- Update the href links. Delete any buttons you don't need. -->
+    <!-- report.pdf should be in your docs/ folder -->
+    <!-- Your code should be in a folder called analysis/ next to the docs folder -->
+    <div class="hero-actions">
+      <a href="BIOSTAT629_Final_Report.pdf"             class="btn-primary" >Read report</a>
+      <a href="https://github.com/IlexHai/Evaluating-Incremental-Prognostic-Value-of-CNA-Using-Time-Dependent-Cox-Models.git"  class="btn-outline" target="_blank">Code</a>
+      <a href="https://cbioportal.org"  class="btn-outline" target="_blank">Data</a>
+    </div>
+
+  </div>
+
+
+  <main>
+
+    <!-- ═══════════════════════════════════════════════
+         ABOUT — describe your dataset and question
+         CHANGE: Replace the placeholder text
+    ════════════════════════════════════════════════ -->
+    <section id="about">
+      <div class="container">
+        <h2>About</h2>
+
+        <!-- Describe your cohort and research question -->
+        <p>
+          The MSK-CHORD cohort includes 24,950 patients with linked clinical, genomic, and treatment data across multiple cancer types. We focused on five major cancers: breast, colorectal, non-small cell lung, pancreatic, and prostate cancer.
+        </p>
+        <p>
+          Our primary outcome was overall survival (OS), measured from diagnosis. We aimed to evaluate whether gene-level copy number alterations (CNA) provide additional prognostic value beyond clinical variables and treatment, and how this contribution compares to tumor burden.
+        </p>
+      </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════════
+         METHODS
+         CHANGE: Describe your model and approach
+    ════════════════════════════════════════════════ -->
+    <section id="methods">
+      <div class="container">
+        <h2>Methods</h2>
+
+        <!-- Describe your statistical model -->
+        <!-- Will be different for every project! -->
+        <p>
+          We fit Cox proportional hazards models with time-dependent treatment covariates. Three models were constructed: (1) Base model with age, gender, stage, and tumor burden; (2) Treatment model adding time-dependent therapy variables; (3) Gene model further including top 10 CNA features selected by alteration frequency.
+        </p>
+
+        <!-- Add or remove items from this list -->
+        <ul>
+          <li>Primary outcome: Overall survival (OS)</li>
+          <li>Model: Cox proportional hazards (time-dependent)</li>
+          <li>Covariates: Age, gender, stage, tumor sites, treatment, CNA</li>
+          <li>Software: R (survival, survminer)</li>
+        </ul>
+      </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════════
+         RESULTS — your figures go here
+         CHANGE: Update figure filenames, captions, and findings
+         Put your figure files in the docs/figures/ folder
+    ════════════════════════════════════════════════ -->
+    <section id="results">
+      <div class="container">
+        <h2>Results</h2>
+
+        <div class="fig-grid">
+
+          <!-- Figure 1 -->
+          <figure>
+            <!-- One sentence: what does this figure show? -->
+            <p class="fig-finding">
+              CNA improves risk stratification, but the effect is modest compared to tumor burden.
+            </p>
+            <!-- Update the src to your actual figure filename -->
+            <img src="figures/KM_without_tumor_sites.png"
+                 alt="Description of figure 1 for screen readers">
+            <!-- Write a proper figure caption -->
+            <figcaption>
+              <strong>Figure 1.</strong> Kaplan–Meier curves comparing base and CNA models without tumor burden. CNA slightly improves separation between risk groups.
+            </figcaption>
+          </figure>
+
+          <!-- Figure 2 — delete this block if you only have one figure -->
+          <figure>
+            <p class="fig-finding">
+              Tumor burden provides stronger prognostic separation than CNA.
+            </p>
+            <img src="figures/KM_with_tumor_sites.png"
+                 alt="Description of figure 2 for screen readers">
+            <figcaption>
+              <strong>Figure 2.</strong> Comparison of models with tumor burden. Tumor sites substantially improve risk stratification, reducing the incremental impact of CNA.
+            </figcaption>
+          </figure>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════════
+         TEAM — list your authors
+         CHANGE: Replace with your actual names
+    ════════════════════════════════════════════════ -->
+    <section id="team">
+      <div class="container">
+        <h2>Team</h2>
+        <ul>
+          <li>Haoyang Zhou · University of Michigan</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ═══════════════════════════════════════════════
+       FOOTER
+       CHANGE: Update your contact email
+       Do NOT remove the data access note — MSK-CHORD is controlled access
+  ════════════════════════════════════════════════ -->
+  <footer>
+    <p>
+      Patient-level MSK-CHORD data are available through
+      <a href="https://cbioportal.org">cBioPortal</a>
+      under controlled access. Analysis code is freely available.
+    </p>
+    <p>
+      Questions? <a href="mailto:you@umich.edu">ilexzhou@umich.edu</a>
+    </p>
+  </footer>
+
+</body>
+</html>
